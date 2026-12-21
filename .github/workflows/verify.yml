@@ -1,0 +1,40 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  spec-guard:
+    name: Human-owned spec is unchanged
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check protected paths
+        if: "!contains(github.event.pull_request.labels.*.name, 'spec-change-approved')"
+        run: scripts/check_protected_paths.sh "origin/${{ github.base_ref }}"
+
+  verify:
+    name: Proofs and differential tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the proofs and build the oracle
+        uses: leanprover/lean-action@v1
+      - uses: astral-sh/setup-uv@v6
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Example and differential tests
+        run: uv run pytest
+      - name: The rejected first attempt is still rejected
+        run: make demo-failure

@@ -1,0 +1,8 @@
+# The approved invariants, the gate that enforces them, and the pipeline that
+# runs the gate are human-owned. Combined with a branch protection rule that
+# requires code owner review, no agent can merge a change to these files.
+/lean/Checkout/Spec.lean            @tobrun
+/lean/Checkout/Gate.lean            @tobrun
+/lean-toolchain                     @tobrun
+/.github/                           @tobrun
+/scripts/check_protected_paths.sh   @tobrun

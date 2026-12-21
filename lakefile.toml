@@ -1,0 +1,27 @@
+name = "checkout"
+version = "0.1.0"
+defaultTargets = ["Checkout", "Attempt1", "oracle"]
+
+# The verified checkout model: spec, model, proofs and the gate.
+[[lean_lib]]
+name = "Checkout"
+srcDir = "lean"
+
+# The executable reference model used by the differential tests.
+[[lean_exe]]
+name = "oracle"
+root = "Oracle"
+srcDir = "lean"
+
+# Walkthrough: the agent's first, rejected attempt and its machine-checked refutation.
+[[lean_lib]]
+name = "Attempt1"
+srcDir = "walkthrough/attempt-1"
+roots = ["Attempt1.Model", "Attempt1.Refutation"]
+
+# Walkthrough: the proof attempt that Lean rejects.
+# Deliberately not a default target, see `make demo-failure`.
+[[lean_lib]]
+name = "Attempt1FailingProof"
+srcDir = "walkthrough/attempt-1"
+roots = ["Attempt1.FailingProof"]
