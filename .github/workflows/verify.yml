@@ -29,6 +29,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check the proofs and build the oracle
         uses: leanprover/lean-action@v1
+      - name: Replay the proofs in Lean's kernel
+        # Not through `make prove`: the Makefile is not a protected file.
+        run: |
+          printf '%s\n' Checkout.Spec Checkout.Model Checkout.Proofs Checkout.Gate \
+            | xargs -n1 -P4 lake env leanchecker
       - uses: astral-sh/setup-uv@v6
       - name: Lint
         run: |

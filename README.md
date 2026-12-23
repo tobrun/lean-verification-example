@@ -130,11 +130,14 @@ A differential test that cannot fail proves nothing.
 ## Step 6: the agent cannot move the goalposts
 
 The value of the whole setup depends on one boundary: the agent owns the implementation, the human owns the definition of correct.
-Three mechanisms hold that boundary.
+Four mechanisms hold that boundary.
 
 - **The gate.**
   `lean/Checkout/Gate.lean` fails the build unless `Approved checkout` is proven using only Lean's standard axioms.
   That rejects `sorry`, custom axioms and `native_decide`, the ways to make an unfinished proof look finished.
+- **The kernel replay.**
+  CI and `make prove` run `leanchecker`, which checks the compiled proofs again in Lean's kernel.
+  That rejects a proof that skipped the kernel with `debug.skipKernelTC`, which the gate alone accepts.
 - **Code ownership.**
   `.github/CODEOWNERS` assigns the spec, the gate, the toolchain pin and the CI configuration to a human.
   With a branch protection rule that requires code owner review, an agent cannot merge a change to them.
